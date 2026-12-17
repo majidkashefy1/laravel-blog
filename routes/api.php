@@ -21,6 +21,8 @@ Route::prefix('v1')->group(function () {
     Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
     Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
 
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::resource('/posts', PostController::class)->only(['store','update','destroy']);
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::resource('/posts', PostController::class)->only(['store', 'update', 'destroy']);
+    });
 });
